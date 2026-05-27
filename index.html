@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Express Lab</title>
+</head>
+<body>
+
+<h1>Данные студента</h1>
+
+<div id="result">Загрузка...</div>
+
+<script>
+fetch('/api/hello')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('result').innerHTML = `
+            <p>Имя: ${data.name}</p>
+            <p>Фамилия: ${data.surname}</p>
+            <p>Индекс: ${data.index}</p>
+        `;
+    });
+</script>
+
+</body>
+</html>
